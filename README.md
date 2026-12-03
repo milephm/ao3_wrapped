@@ -2,7 +2,9 @@
 
 ...kinda
 
-![AO3 Wrapped preview](images/preview.png)
+<img src="images/preview.png" alt="AO3 Wrapped preview" width="100%">
+
+<img src="images/preview_charts_all.png" alt="AO3 Wrapped charts preview" width="50%">
 
 ## Google Colab
 
@@ -12,6 +14,7 @@
 Prettier version (like in the preview): [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/milephm/ao3_wrapped/blob/main/AO3_Wrapped_2026.ipynb)
 
 Charts visualization (og by anulomufa and edited by me): [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/milephm/ao3_wrapped/blob/main/AO3_Wrapped_Charts_Only.ipynb)
+
 
 ## How to use/Tutorial
 
