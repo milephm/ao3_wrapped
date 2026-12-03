@@ -244,7 +244,6 @@ def finish(canvas, idx, total, label, theme, year, backdrop, key=""):
     text(d, MX, PERF_Y + 64, f"No.{idx:02d}", 64, sfg)
     text(d, MX, PERF_Y + 146, label.upper(), 26, sfg)
     barcode(d, W - MX - 300, PERF_Y + 62, 300, 96, key or label, sfg)
-    text(d, W - MX, PERF_Y + 176, "ADMIT ONE READER", 20, sfg, "r")
     # body mask: rounded rect minus perforation notches
     mask = Image.new("L", (W, H), 0)
     m = ImageDraw.Draw(mask)
@@ -592,7 +591,20 @@ def card_rhythm(S):
     return ticket(img, "By weekday", th, S["year"], INK, key=DAYS[topd])
 
 
-ERA_COLORS = [(WHITE, RED), (INK, WHITE), (PINK, INK), ((255, 214, 170), INK), ((60, 8, 8), WHITE)]
+# (background, text). The first is the most frequent fandom; the other 11 cover every other fandom a year
+# can have (12 months, so at most 11 others), so no two fandoms share a colour.
+ERA_COLORS = [
+    (WHITE, RED),
+    (PINK, INK), ((255, 214, 170), INK), ((60, 8, 8), WHITE),  # pink, peach, dark red
+    ((255, 236, 140), INK),   # butter
+    ((170, 230, 200), INK),   # mint
+    ((170, 210, 255), INK),   # sky
+    ((205, 185, 255), INK),   # lavender
+    ((255, 120, 80), INK),    # coral
+    ((255, 185, 220), INK),   # rose
+    ((240, 170, 40), INK),    # amber
+    ((20, 80, 80), WHITE),    # dark teal
+]
 
 
 def card_eras(S):
@@ -602,12 +614,16 @@ def card_eras(S):
     eras = S["eras"]
     ms = sorted(eras)
     first, last = eras[ms[0]][0], eras[ms[-1]][0]
-    head = (f"A portrait of loyalty: the {first} era never ended" if first == last
+    head = (f"Your {first} era never ended" if first == last
             else f"From your {first} era to your {last} era")
     y = title(d, 170, "Your eras", head, th, size=64, max_lines=3)
-    palette = {}
+    # the fandom that tops the most months gets the white pill; the others share the rest in order of appearance
+    top = Counter(eras[m][0] for m in ms).most_common(1)[0][0]
+    palette = {top: ERA_COLORS[0]}
     for m in ms:
-        palette.setdefault(eras[m][0], ERA_COLORS[len(palette) % len(ERA_COLORS)])
+        f = eras[m][0]
+        if f not in palette:
+            palette[f] = ERA_COLORS[1 + (len(palette) - 1) % (len(ERA_COLORS) - 1)]
     row = min(92, (1630 - y) / max(len(ms), 1))
     prev = None
     for i, m in enumerate(ms):
@@ -1025,7 +1041,7 @@ def render_all(S, out_dir):
         p = os.path.join(out_dir, f"ao3_wrapped_{i:02d}.png")
         img.save(p, optimize=True)
         paths.append(p)
-    # contact sheet, 8 per row
+    # all in one, 8 per row
     cols = 8
     rows = -(-len(paths) // cols)
     tw_, th_ = W // 4, H // 4
@@ -1033,7 +1049,7 @@ def render_all(S, out_dir):
     for i, p in enumerate(paths):
         im = Image.open(p).resize((tw_, th_), Image.LANCZOS)
         sheet.paste(im, (20 + (i % cols) * (tw_ + 20), 20 + (i // cols) * (th_ + 20)))
-    sheet.save(os.path.join(out_dir, "contact_sheet.png"))
+    sheet.save(os.path.join(out_dir, "all_in_one.png"))
     return paths
 
 
