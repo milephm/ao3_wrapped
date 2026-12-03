@@ -2,7 +2,7 @@
 
 ...kinda
 
-![AO3 Wrapped preview](preview.png)
+![AO3 Wrapped preview](images/preview.png)
 
 ## Google Colab
 
@@ -13,15 +13,32 @@ Prettier version (like in the preview): [![Open In Colab](https://colab.research
 
 Charts visualization (og by anulomufa and edited by me): [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/milephm/ao3_wrapped/blob/main/AO3_Wrapped_V1.ipynb)
 
-## How to use it
+## How to use/Tutorial
 
-### Export your history: 
-- Install [Tampermonkey](https://www.tampermonkey.net/index.php) or any userscript manager you want.
-- Create a new script in Tampermonkey by pasting code from [`userscript/ao3_wrapped.user.js`](userscript/ao3_wrapped.user.js), 
-- Open your AO3 History page, and choose **"Export AO3 Wrapped data"** from the Tampermonkey menu. If this option doesn't show in the menu then go to chrome://extensions (or your browser equivalent) and switch on **"Allow User Scripts"** in Tampermonkey's Details page.
+*(detailed guide on how to run can also be found inside the [Google Colab](#google-colab) file above)*
 
-### Run: 
-- Upload the exported json file(s) in the Files panel and choose **Runtime → Run all** to start. 
+### 1. Export history: 
+- Install the extension [`Tampermonkey`](https://www.tampermonkey.net/index.php) or any userscript manager you want.
+
+- Create a new script in Tampermonkey by pasting code from [`userscript/ao3_wrapped.user.js`](userscript/ao3_wrapped.user.js). 
+
+![Create new script](images/create_new_script.png)
+
+- Open your AO3 History page (the url should be something like this: https://archiveofourown.org/users/*/readings), and choose **"Export AO3 Wrapped data"** 
+from the Tampermonkey menu *(see image below)*.  
+
+![Tampermonkey Menu](images/tampermonkey_menu.png)
+
+- If there's no clickable export option in the menu then go to [chrome://extensions](chrome://extensions) (or your browser equivalent) and switch on **"Allow User Scripts"** in Tampermonkey's Details page. Refresh the page to see if it works now.
+
+![Extension Details page](images/tampermonkey_details.png)
+
+- Wait for your history to be processed and downloaded. Progress will be displayed in the tab title, try not to move away from the tag for too long.
+
+### 2. Run: 
+- Open [Google Colab](#google-colab) file of your choice.
+- For `AO3_Wrapped_2026`, upload the exported json file(s) to the Files panel and choose **Runtime → Run all** to start. 
+- For  `AO3_Wrapped_Charts_Only`, skip `#3. Login` and `#4. Data Collecting (Option 2)`, run the rest manually by clicking run on each cells and upload the files when asked.
 
 ### 
 The userscript only reads your own AO3 History pages and saves the file to your computer. It sends nothing anywhere. Read it before installing it, and remove it when you're done.
