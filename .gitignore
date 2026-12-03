@@ -1,0 +1,24 @@
+# CJK font: downloaded by the notebook when it runs (too big to commit)
+fonts/NotoSansCJK*-Bold*.otf
+
+# Your AO3 exports and rendered cards: personal reading history, keep them out of the repo
+ao3_wrapped_*_readings*.json
+ao3_wrapped_full_history_*.json
+ao3_wrapped_cards/
+my_wrapped/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
