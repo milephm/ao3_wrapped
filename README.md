@@ -11,7 +11,7 @@
 
 Prettier version (like in the preview): [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/milephm/ao3_wrapped/blob/main/AO3_Wrapped_2026.ipynb)
 
-Charts visualization (og by anulomufa and edited by me): [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/milephm/ao3_wrapped/blob/main/AO3_Wrapped_V1.ipynb)
+Charts visualization (og by anulomufa and edited by me): [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/milephm/ao3_wrapped/blob/main/AO3_Wrapped_Charts_Only.ipynb)
 
 ## How to use/Tutorial
 
